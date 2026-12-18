@@ -1,0 +1,74 @@
+@import '@fontsource/young-serif/400.css';
+@import '@fontsource-variable/geist/wght.css';
+@import '@fontsource-variable/geist-mono/wght.css';
+@import 'tailwindcss';
+
+@theme {
+  --color-forest: #263b32;
+  --color-navy: #171a23;
+  --color-walnut: #674832;
+  --color-cream: #d9c69a;
+  --color-paper: #e6d8b4;
+  --color-amber: #d69a60;
+  --color-sage: #8dab91;
+  --color-ink: #171a23;
+
+  --font-display: 'Young Serif', Georgia, serif;
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-body: 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--color-navy);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Paper: cream stock with fibre noise and a little darkening at the edges. */
+.paper {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(120% 90% at 50% 40%, transparent 60%, rgb(103 72 50 / 0.18)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--color-ink);
+}
+
+.ruled {
+  background-image: repeating-linear-gradient(transparent 0 27px, rgb(38 59 50 / 0.18) 27px 28px);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
+}
+
+.scroll-quiet {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(103 72 50 / 0.5) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret::after {
+  content: '▍';
+  animation: blink 1s steps(1) infinite;
+}
