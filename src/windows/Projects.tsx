@@ -95,7 +95,7 @@ export function ProjectDoc({ p }: { p: Project }) {
         <Part title="Screenshots" show={!!p.screenshots?.length} missing="No screenshots yet.">
           <div className="grid gap-3 sm:grid-cols-2">
             {p.screenshots?.map((src) => (
-              <img key={src} src={src} alt={`${p.name} screenshot`} loading="lazy" className="bevel w-full bg-chrome p-1" />
+              <img key={src} src={`${import.meta.env.BASE_URL}images/projects/${src}`} alt={`${p.name} screenshot`} loading="lazy" className="bevel w-full bg-chrome p-1" />
             ))}
           </div>
         </Part>

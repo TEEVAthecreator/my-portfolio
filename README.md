@@ -32,7 +32,7 @@ Everything is in [src/content.ts](src/content.ts). Leave a field out and the sit
 production; in development it shows a "not written yet" note so you can see what is missing.
 Projects without an `overview` (currently Taskaya) stay out of the folder in production.
 Each project can carry 2–3 `facts` (short, true, numbers first) shown big at the top of its document.
-Screenshots go in `public/images/projects/` and are listed per project.
+Screenshots go in `public/images/projects/` and are listed per project by file name.
 
 To change the pixel avatar, replace `public/images/teva-portrait.jpg` (a frontal headshot on a white
 background) and adjust `profile.headCrop` if the head sits elsewhere in the frame.

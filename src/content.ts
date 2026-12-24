@@ -13,7 +13,7 @@ export const profile = {
   education: 'B.Sc. Software Development, Zewail City University of Science and Technology',
   location: 'Cairo, Egypt',
   tagline: 'A developer who loves turning ideas into real products.',
-  portrait: '/images/teva-portrait.jpg',
+  portrait: `${import.meta.env.BASE_URL}images/teva-portrait.jpg`, // BASE_URL keeps it working under a sub-path
   // the head inside the portrait, as fractions [x, y, w, h]: the pixel avatar is cut from here
   headCrop: [0.198, 0.094, 0.604, 0.614] as [number, number, number, number],
   summary:
@@ -41,7 +41,7 @@ export type Project = {
   result?: string
   stack?: string[]
   architecture?: string
-  screenshots?: string[] // paths under /public, e.g. '/images/projects/paula-1.png'
+  screenshots?: string[] // file names under public/images/projects, e.g. 'paula-1.png'
   github?: string
   demo?: string
   internal?: boolean // company product: no public links
