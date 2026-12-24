@@ -1,16 +1,8 @@
-// Everything a visitor reads lives here. Edit this file to update the room.
-// Rule: real information only (source: Mustafa's resume). Leave a field undefined and the
-// room hides it in production and shows a "not written yet" note in development.
+// Everything a visitor reads lives here. Edit this file to update the desktop.
+// Rule: real information only (source: Mustafa's resume). Leave a field undefined and the site
+// hides it in production and shows a "not written yet" note in development.
 
-export type Section =
-  | 'about'
-  | 'projects'
-  | 'experience'
-  | 'skills'
-  | 'achievements'
-  | 'contact'
-  | 'socials'
-  | 'secret'
+export type Section = 'about' | 'projects' | 'experience' | 'skills' | 'achievements' | 'contact' | 'socials' | 'cv' | 'secret'
 
 export const profile = {
   name: 'Mustafa Muhhamed',
@@ -22,9 +14,12 @@ export const profile = {
   location: 'Cairo, Egypt',
   tagline: 'A developer who loves turning ideas into real products.',
   portrait: '/images/teva-portrait.jpg',
+  // the head inside the portrait, as fractions [x, y, w, h]: the pixel avatar is cut from here
+  headCrop: [0.198, 0.094, 0.604, 0.614] as [number, number, number, number],
+  summary:
+    'Senior Software Engineer at Datalentech building production full-stack systems, from React/TypeScript interfaces to Python/FastAPI microservices on AWS. Built the authentication and RBAC layer and live plan streaming for a profit-optimization platform, and recruiter features for an AI-driven hiring platform live in production. Also experienced in IoT (MQTT, CoAP, Docker), embedded systems and machine learning.',
   intro:
     "I'm a senior software engineer at Datalentech, building production full-stack systems: React and TypeScript on the front, Python and FastAPI microservices on AWS behind them. I've built authentication and role-based access, streamed live plans from an optimizer to the screen, and shipped recruiter features on a hiring platform that is live in production. Away from the web stack I work with IoT, embedded systems and machine learning.",
-  // From the "Predict. Build. Explore." poster in your reference render.
   philosophy: [
     { word: 'Predict.', line: 'Think about where a product is heading before writing the first line.' },
     { word: 'Build.', line: 'Ship the real thing. Ideas only count once they run.' },
@@ -39,9 +34,11 @@ export type Project = {
   name: string
   org?: string
   period?: string
+  facts?: string[] // short, true, numbers first: shown big at the top of the document
   overview?: string
   problem?: string
   contribution?: string[]
+  result?: string
   stack?: string[]
   architecture?: string
   screenshots?: string[] // paths under /public, e.g. '/images/projects/paula-1.png'
@@ -64,6 +61,7 @@ export const projects: Project[] = [
       'Built the identity layer end to end: a FastAPI auth service on AWS Lambda (JWT, RBAC enforced at the API boundary, run sharing), a dual-mode API Gateway authorizer, and admin user management.',
       'Made long optimization runs stream partial plans from the optimizer through the BFF to the UI, so planners see each day as soon as it is solved.',
     ],
+    result: 'Planners see each day of the plan as soon as it is solved instead of waiting for the whole run, and every request is authenticated and authorized at the API boundary.',
     stack: ['React', 'TypeScript', 'Python', 'FastAPI', 'AWS Lambda', 'AWS SAM', 'API Gateway', 'JWT', 'OpenAPI', 'Zod'],
     architecture:
       'Serverless microservices on AWS (SAM, Lambda, API Gateway) behind a backend-for-frontend. An auth service and a dual-mode API Gateway authorizer enforce role-based access at the API boundary. The React app and the FastAPI services share typed contracts (OpenAPI, Zod), and partial plans stream from the optimizer through the BFF to the UI.',
@@ -74,13 +72,14 @@ export const projects: Project[] = [
     name: 'DLT Hiring & Career Tracker',
     org: 'Graduation project, sponsored by Datalentech',
     period: 'Jul 2025 – Aug 2026',
-    overview:
-      'An AI-driven, multi-tenant recruitment platform, now live in production. Built as my graduation project in a team of five.',
+    facts: ['Live in production', '5-person team', 'Multi-tenant'],
+    overview: 'An AI-driven, multi-tenant recruitment platform, now live in production. Built as my graduation project in a team of five.',
     contribution: [
       'Built candidate and recruiter features: AI-drafted job descriptions, application tracking, timed assessments, and business-case and interview management.',
       'Implemented per-tenant rate limiting with admin-approved increases (FastAPI, SQL migrations, admin UI).',
       'Built a tenant-admin console and recruiter views of skill graphs and LLM-graded answers.',
     ],
+    result: 'The platform is live at app.career.datalentech.com and used by recruiters and candidates in production.',
     stack: ['React', 'FastAPI', 'AWS', 'SQL', 'LLMs'],
     demo: 'https://app.career.datalentech.com',
   },
@@ -89,12 +88,14 @@ export const projects: Project[] = [
     name: 'SmartEnv',
     org: 'Distributed Intelligent Campus IoT Environment, team project',
     period: 'Mar – May 2026',
+    facts: ['200 rooms', '14 containers', '10 gateways'],
     overview: 'A distributed IoT environment for a simulated 200-room smart campus. I built phases 2 and 3 of the team project.',
     contribution: [
       'Wrote async Python room nodes with thermal physics, HVAC control and fault injection, speaking MQTT and CoAP.',
       'Deployed it as a 14-container Docker Compose stack: 10 Node-RED floor gateways with edge averaging, a HiveMQ broker with ACLs, and ThingsBoard on PostgreSQL with 200 provisioned devices.',
       'Secured the fleet with TLS, per-device MQTT credentials and CoAP DTLS-PSK; added SHA-256-signed OTA config updates, a digital twin with shadow state, and command latency audits.',
     ],
+    result: 'A 200-room campus runs as one Docker Compose stack, every device authenticated, every configuration update signed, with a digital twin and latency audits.',
     stack: ['Python', 'asyncio', 'MQTT', 'CoAP', 'Docker Compose', 'Node-RED', 'HiveMQ', 'ThingsBoard', 'PostgreSQL'],
     architecture:
       'Room nodes publish over MQTT and CoAP to ten Node-RED floor gateways, which average at the edge and forward to a HiveMQ broker with ACLs. ThingsBoard on PostgreSQL holds the 200 provisioned devices, their digital twins and shadow state. Everything runs as 14 containers in Docker Compose.',
@@ -114,8 +115,10 @@ export const projects: Project[] = [
     id: 'anomaly',
     name: 'Anomaly Connection Detection',
     period: 'Mar – May 2025',
+    facts: ['95.07% accuracy', '5 models tuned'],
     overview: 'A machine-learning pipeline that detects anomalous network connections in imbalanced, noisy data.',
     contribution: ['Tuned five models with GridSearchCV; Decision Tree and Random Forest reached the top accuracy of 95.07%.'],
+    result: '95.07% accuracy from Decision Tree and Random Forest, the best of the five tuned models.',
     stack: ['Python', 'Scikit-learn', 'Pandas'],
   },
   // From the original brief, not on the resume yet. Hidden in production until it has an overview.
@@ -127,28 +130,16 @@ export type Milestone = {
   kind: 'Academic' | 'Professional'
   title: string
   place: string
-  short: string // caption inside the wall frame
   period?: string
   details?: string[]
-  art: 'atom' | 'network' | 'cap' // illustration drawn inside the wall frame
 }
 
 export const experience: Milestone[] = [
-  {
-    id: 'zewail',
-    kind: 'Academic',
-    title: 'B.Sc. Software Development',
-    place: 'Zewail City University of Science and Technology, Giza',
-    short: 'Zewail City',
-    period: 'Oct 2022 – Aug 2026',
-    art: 'atom',
-  },
   {
     id: 'datalentech',
     kind: 'Professional',
     title: 'Senior Software Engineer',
     place: 'Datalentech, Cairo',
-    short: 'Datalentech',
     period: 'Jul 2025 – present',
     details: [
       'Features across the React/TypeScript frontend and FastAPI microservices of PAULA, a profit-optimization platform.',
@@ -156,17 +147,21 @@ export const experience: Milestone[] = [
       'Live streaming of partial plans from the optimizer to the UI.',
       'Moved the company and product websites onto Sanity CMS and built Remotion brand animations.',
     ],
-    art: 'network',
   },
   {
     id: 'graduation',
     kind: 'Academic',
     title: 'Graduation project: DLT Hiring & Career Tracker',
     place: 'Zewail City, sponsored by Datalentech',
-    short: 'Graduation',
     period: 'Jul 2025 – Aug 2026',
     details: ['An AI-driven recruitment platform built in a team of five, now live in production.'],
-    art: 'cap',
+  },
+  {
+    id: 'zewail',
+    kind: 'Academic',
+    title: 'B.Sc. Software Development',
+    place: 'Zewail City University of Science and Technology, Giza',
+    period: 'Oct 2022 – Aug 2026',
   },
 ]
 
@@ -176,7 +171,7 @@ export const skillShelves: { shelf: string; items: string[] }[] = [
   { shelf: 'Backend', items: ['FastAPI', 'SQLAlchemy', 'Alembic', 'Node.js', 'Express', 'Spring Boot', 'Django', 'Flask', 'ASP.NET', 'Kafka', 'RabbitMQ'] },
   { shelf: 'Databases', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis'] },
   { shelf: 'Cloud & Infrastructure', items: ['AWS Lambda', 'AWS SAM', 'API Gateway', 'Docker', 'GitHub Actions'] },
-  { shelf: 'Mobile Development', items: ['Flutter', 'Dart'] },
+  { shelf: 'Mobile', items: ['Flutter', 'Dart'] },
   { shelf: 'Testing & Tools', items: ['Vitest', 'React Testing Library', 'Pytest', 'Selenium'] },
   { shelf: 'Machine Learning', items: ['Pandas', 'NumPy', 'Scikit-learn', 'TensorFlow / Keras', 'TensorFlow Lite Micro'] },
   { shelf: 'Embedded & IoT', items: ['ESP32', 'FreeRTOS', 'AUTOSAR', 'MQTT', 'CoAP', 'Node-RED', 'ThingsBoard'] },
@@ -197,11 +192,7 @@ export const achievements: Achievement[] = [
     year: '2025',
     note: 'Started at Datalentech in July 2025, alongside the final year of my degree.',
   },
-  {
-    title: 'B.Sc. in Software Development',
-    issuer: 'Zewail City University of Science and Technology',
-    year: '2022 – 2026',
-  },
+  { title: 'B.Sc. in Software Development', issuer: 'Zewail City University of Science and Technology', year: '2022 – 2026' },
   {
     title: 'Identity layer for a production platform',
     issuer: 'PAULA, Datalentech',
@@ -222,24 +213,25 @@ export const contact = {
   location: profile.location,
 }
 
-// Shown behind the door. Add anything else you want people to find (X, Dribbble, a blog...).
 export const socials: { label: string; href?: string; note: string }[] = [
   { label: 'GitHub', href: contact.github, note: 'Code, experiments and side projects' },
   { label: 'LinkedIn', href: contact.linkedin, note: 'Work history and the professional version of me' },
   { label: 'DLT Hiring & Career Tracker', href: 'https://app.career.datalentech.com', note: 'My graduation project, live' },
 ]
 
-export const sectionMeta: Record<Exclude<Section, 'secret'>, { label: string; object: string; path: string }> = {
-  about: { label: 'About', object: 'TEVA himself', path: '~/about' },
-  projects: { label: 'Projects', object: 'the computer', path: '~/projects' },
-  experience: { label: 'Experience', object: 'the framed pictures', path: '~/experience' },
-  skills: { label: 'Skills', object: 'the bookshelf', path: '~/skills' },
-  achievements: { label: 'Achievements', object: 'the desk drawer', path: '~/achievements' },
-  contact: { label: 'Contact', object: 'the phone', path: '~/contact' },
-  socials: { label: 'Socials', object: 'the door', path: '~/socials' },
+// The icons on the desktop and in the start menu, in order.
+export const sectionMeta: Record<Exclude<Section, 'secret'>, { label: string; icon: string }> = {
+  about: { label: 'About me', icon: 'person' },
+  projects: { label: 'Projects', icon: 'folder' },
+  experience: { label: 'Experience', icon: 'picture' },
+  skills: { label: 'Skills', icon: 'books' },
+  achievements: { label: 'Achievements', icon: 'trophy' },
+  contact: { label: 'Contact', icon: 'mail' },
+  socials: { label: 'Socials', icon: 'globe' },
+  cv: { label: 'CV', icon: 'doc' },
 }
 
 export const sectionOrder = Object.keys(sectionMeta) as Exclude<Section, 'secret'>[]
 
-// In production, drafts without an overview stay off the monitor.
+// In production, drafts without an overview stay off the desktop.
 export const visibleProjects = import.meta.env.DEV ? projects : projects.filter((p) => p.overview)

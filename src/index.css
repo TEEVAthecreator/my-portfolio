@@ -1,21 +1,37 @@
-@import '@fontsource/young-serif/400.css';
-@import '@fontsource-variable/geist/wght.css';
 @import '@fontsource-variable/geist-mono/wght.css';
+@import '@fontsource-variable/pixelify-sans/wght.css';
 @import 'tailwindcss';
 
-@theme {
-  --color-forest: #263b32;
-  --color-navy: #171a23;
-  --color-walnut: #674832;
-  --color-cream: #d9c69a;
-  --color-paper: #e6d8b4;
-  --color-amber: #d69a60;
-  --color-sage: #8dab91;
-  --color-ink: #171a23;
+/* TeX Gyre Adventor (GUST Font License, see public/fonts): a free clone of ITC Avant Garde Gothic.
+   Regular stands in for Book, Bold for Demi. */
+@font-face {
+  font-family: 'Adventor';
+  src: url('/fonts/texgyreadventor-regular.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Adventor';
+  src: url('/fonts/texgyreadventor-bold.otf') format('opentype');
+  font-weight: 700;
+  font-display: swap;
+}
 
-  --font-display: 'Young Serif', Georgia, serif;
-  --font-sans: 'Geist Variable', system-ui, sans-serif;
-  --font-body: 'Geist Variable', system-ui, sans-serif;
+@theme {
+  --color-sky: #4f9fe6;
+  --color-sky-light: #cfe9fb;
+  --color-grass: #62b043;
+  --color-grass-dark: #2f7a2a;
+  --color-chrome: #ece9d8;
+  --color-chrome-dark: #aca899;
+  --color-title: #0b3fa7;
+  --color-title-light: #2f74e8;
+  --color-select: #316ac5;
+  --color-start: #3c9a3c;
+  --color-ink: #1a1a1a;
+
+  --font-ui: 'Adventor', 'ITC Avant Garde Gothic Std', 'Century Gothic', sans-serif;
+  --font-pixel: 'Pixelify Sans Variable', 'Geist Mono Variable', monospace;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
 }
 
@@ -24,34 +40,93 @@ body,
 #root {
   height: 100%;
   margin: 0;
-  background: var(--color-navy);
-  color: var(--color-cream);
-  font-family: var(--font-body);
+  background: #000;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Paper: cream stock with fibre noise and a little darkening at the edges. */
-.paper {
-  background-color: var(--color-paper);
-  background-image:
-    radial-gradient(120% 90% at 50% 40%, transparent 60%, rgb(103 72 50 / 0.18)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  color: var(--color-ink);
+/* Window chrome: rounded blue title bar, beige body, like the desktops of that era, drawn fresh. */
+.win {
+  background: var(--color-chrome);
+  border: 3px solid var(--color-title);
+  border-top: 0;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 12px 40px -10px rgb(0 0 0 / 0.55);
+}
+.win-title {
+  background: linear-gradient(to bottom, #3f86f0 0%, #1f5fd6 8%, #0b3fa7 45%, #0b3fa7 85%, #0a3590 100%);
+  color: #fff;
+  text-shadow: 1px 1px 0 rgb(0 0 0 / 0.5);
+  border-radius: 6px 6px 0 0;
+}
+.win-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid #fff;
+  background: linear-gradient(to bottom, #5a93f5, #2359c9);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  line-height: 1;
+}
+.win-btn:hover {
+  filter: brightness(1.15);
+}
+.win-btn.close {
+  background: linear-gradient(to bottom, #e88a6e, #c9391f);
+}
+.bevel {
+  border: 1px solid;
+  border-color: #fff var(--color-chrome-dark) var(--color-chrome-dark) #fff;
+}
+.bevel-in {
+  border: 1px solid;
+  border-color: var(--color-chrome-dark) #fff #fff var(--color-chrome-dark);
+}
+.doc {
+  background: #fff;
+  border: 1px solid #7f9db9;
 }
 
-.ruled {
-  background-image: repeating-linear-gradient(transparent 0 27px, rgb(38 59 50 / 0.18) 27px 28px);
+.pixelated {
+  image-rendering: pixelated;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-amber);
-  outline-offset: 3px;
+  outline: 2px solid var(--color-select);
+  outline-offset: 1px;
 }
 
-.scroll-quiet {
-  scrollbar-width: thin;
-  scrollbar-color: rgb(103 72 50 / 0.5) transparent;
+@keyframes drift {
+  from {
+    transform: translateX(-12%);
+  }
+  to {
+    transform: translateX(112%);
+  }
+}
+@keyframes boot {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(350%);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret::after {
+  content: '▍';
+  animation: blink 1s steps(1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -63,12 +138,29 @@ body,
   }
 }
 
-@keyframes blink {
-  50% {
-    opacity: 0;
+@media print {
+  body {
+    overflow: visible;
+    background: #fff;
   }
-}
-.caret::after {
-  content: '▍';
-  animation: blink 1s steps(1) infinite;
+  .no-print {
+    display: none !important;
+  }
+  main,
+  .desktop-root,
+  .desktop-area,
+  .print-flow {
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+  .print-only-root {
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    height: auto !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
 }

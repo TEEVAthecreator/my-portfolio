@@ -1,18 +1,21 @@
 # Teva's World
 
-An interactive 3D studio that works as Mustafa's (TEVA//) portfolio. Every object in the room opens one part of the story:
+Mustafa's (TEVA//) portfolio as an early-2000s desktop: green hills and blue sky, a start button,
+icons that open draggable windows, and a pixel-art TEVA who walks the hills. Everything is drawn in
+code; the pixel face is his real headshot cut down to 20 pixels.
 
-| Object | Opens |
+| Icon | Opens |
 | --- | --- |
-| TEVA in his chair | About |
-| The computer | Projects |
-| The framed pictures | Experience |
-| The bookshelf | Skills |
-| The top desk drawer | Achievements |
-| The phone | Contact |
-| The door | Socials |
+| About me | Who he is |
+| Projects | A folder; each project opens as a document: problem, what he built, result |
+| Experience | Timeline |
+| Skills | An "installed programs" list |
+| Achievements | What he is proud of |
+| Contact | A new-message window that hands off to the visitor's email app |
+| Socials | A favourites list |
+| CV | The resume as a document, printable to PDF (no phone number on purpose) |
 
-Type `//teva` anywhere for the creator notes. Keys `1`–`7` jump to each object, `Esc` goes back to the room.
+Type `//teva` anywhere for the terminal. Keys `1`–`8` open the icons, `Esc` closes the front window.
 
 ## Run it
 
@@ -25,28 +28,26 @@ npm test
 
 ## Editing what visitors read
 
-Everything is in [src/content.ts](src/content.ts). Leave a field out and the room hides it in production;
-in development it shows a "not written yet" note so you can see what is missing.
-Projects without an `overview` (currently Taskaya) stay off the monitor in production.
+Everything is in [src/content.ts](src/content.ts). Leave a field out and the site hides it in
+production; in development it shows a "not written yet" note so you can see what is missing.
+Projects without an `overview` (currently Taskaya) stay out of the folder in production.
+Each project can carry 2–3 `facts` (short, true, numbers first) shown big at the top of its document.
 Screenshots go in `public/images/projects/` and are listed per project.
+
+To change the pixel avatar, replace `public/images/teva-portrait.jpg` (a frontal headshot on a white
+background) and adjust `profile.headCrop` if the head sits elsewhere in the frame.
 
 ## How it is built
 
-React, TypeScript, React Three Fiber, drei, postprocessing, Tailwind CSS and Framer Motion.
-Nothing is downloaded at runtime: furniture, textures and the character are all generated in code.
+React, TypeScript, Tailwind CSS and Framer Motion. No 3D, no images except the headshot.
+The site font is TeX Gyre Adventor (a free clone of ITC Avant Garde Gothic, GUST Font License,
+shipped unmodified in `public/fonts/`); headlines use Pixelify Sans.
 
-- `src/scene/RoomScene.tsx`: room shell, lights, and where every object stands
-- `src/scene/props.tsx`: furniture and the interactive objects
-- `src/scene/MainCharacter.tsx` + `Head.tsx`: TEVA, built from primitives and a sculpted, painted head
-- `src/scene/CameraController.tsx` + `views.ts`: camera positions for each object
-- `src/ui/`: loading screen, intro, dock, and the panels for each section
+- `src/desktop/Wallpaper.tsx`: sky, clouds and hills; the front hill's curve is shared with the character
+- `src/desktop/PixelTeva.tsx`: the pixel character, drawn on a canvas every frame
+- `src/desktop/wm.ts`: the window manager (pure functions, tested)
+- `src/desktop/Window.tsx`, `Taskbar.tsx`, `Desktop.tsx`: chrome, start menu, icons
+- `src/windows/`: what each window shows
 
-Devices without WebGL get a flat version of the room with the same panels. Phones and machines with
-four or fewer CPU threads skip ambient occlusion and bloom, and the frame rate is watched and the
-resolution lowered if it drops.
-
-## Replacing the character
-
-The character is one component, `StylizedTeva` in `MainCharacter.tsx`. To use a sculpted model,
-export a GLB, put it in `public/models/`, and render `useGLTF('/models/teva.glb').scene` in its place
-inside the same `InteractiveObject`, so clicking him still opens About.
+The window chrome, icons and wallpaper are original drawings in the spirit of that era, not
+Microsoft's artwork.

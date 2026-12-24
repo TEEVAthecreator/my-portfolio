@@ -7,5 +7,5 @@ const subscribe = (cb: () => void) => {
   return () => m.removeEventListener('change', cb)
 }
 
-/** Desktop layout (side panels) vs phone layout (bottom sheets). Same breakpoint as the camera framing. */
+/** Desktop layout (draggable windows) vs phone layout (full-screen windows). */
 export const useIsWide = () => useSyncExternalStore(subscribe, () => matchMedia(query).matches)
