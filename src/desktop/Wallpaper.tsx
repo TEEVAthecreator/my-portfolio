@@ -1,4 +1,4 @@
-import { Christmas, Snow } from './Christmas'
+import { Christmas, Snow, SnowHills } from './Christmas'
 import { CHRISTMAS } from './season'
 import { useTheme } from './theme'
 
@@ -7,8 +7,8 @@ import { useTheme } from './theme'
 export const VIEW = { w: 1000, h: 600 }
 
 export const hillFront = (x: number) => 452 - 52 * Math.sin(x / 150 + 0.6) - 24 * Math.sin(x / 61 + 2) - 9 * Math.sin(x / 23)
-const hillMid = (x: number) => 410 - 60 * Math.sin(x / 210 + 2.4) - 18 * Math.sin(x / 83 + 1)
-const hillBack = (x: number) => 372 - 70 * Math.sin(x / 300 + 4.2) - 14 * Math.sin(x / 120)
+export const hillMid = (x: number) => 410 - 60 * Math.sin(x / 210 + 2.4) - 18 * Math.sin(x / 83 + 1)
+export const hillBack = (x: number) => 372 - 70 * Math.sin(x / 300 + 4.2) - 14 * Math.sin(x / 120)
 
 /** Screen y of the front hill ridge at screen x, for a desktop of w × h pixels. */
 export const groundAt = (x: number, w: number, h: number) => (hillFront((x / w) * VIEW.w) / VIEW.h) * h
@@ -35,10 +35,6 @@ const SKY = { light: ['#2f7fd6', '#6fb4ee', '#d8eefb'], dark: ['#070b1f', '#1523
 const GRASS = {
   light: [['#9fd27a', '#6fb552'], ['#79be56', '#4d9a3a'], ['#62b043', '#2c6a24']],
   dark: [['#2f5a4a', '#22463a'], ['#26503a', '#193a29'], ['#1f4a2c', '#0d2415']],
-}
-const SNOW = {
-  light: [['#e3eefa', '#c3d8ee'], ['#eff6fd', '#cfe0f2'], ['#ffffff', '#c9dcf0']],
-  dark: [['#5a6da3', '#42538a'], ['#7486ba', '#4c5e95'], ['#97a8d6', '#4a5b92']],
 }
 
 const STARS = Array.from({ length: 90 }, (_, i) => {
@@ -70,7 +66,7 @@ const HILLS = [hillBack, hillMid, hillFront]
 export function Wallpaper() {
   const theme = useTheme()
   const night = theme === 'dark'
-  const hills = (CHRISTMAS ? SNOW : GRASS)[theme]
+  const hills = GRASS[theme]
   return (
     <div className="absolute inset-0 overflow-hidden" aria-hidden>
       <svg className="absolute inset-0 h-full w-full" viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} preserveAspectRatio="xMidYMid slice">
@@ -96,24 +92,26 @@ export function Wallpaper() {
         <Cloud y={150} scale={0.7} duration={190} delay={-120} night={night} />
         <Cloud y={110} scale={0.5} duration={230} delay={-70} night={night} />
       </svg>
-      <svg className="absolute inset-0 h-full w-full" viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} preserveAspectRatio="none">
-        <defs>
-          {hills.map(([top, bottom], i) => (
-            <linearGradient key={i} id={`hill${i}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor={top} />
-              <stop offset="1" stopColor={bottom} />
-            </linearGradient>
-          ))}
-        </defs>
-        {HILLS.map((f, i) => (
-          <path key={i} d={ridge(f)} fill={`url(#hill${i})`} />
-        ))}
-      </svg>
-      {CHRISTMAS && (
+      {CHRISTMAS ? (
         <>
+          <SnowHills />
           <Christmas />
           <Snow />
         </>
+      ) : (
+        <svg className="absolute inset-0 h-full w-full" viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} preserveAspectRatio="none">
+          <defs>
+            {hills.map(([top, bottom], i) => (
+              <linearGradient key={i} id={`hill${i}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor={top} />
+                <stop offset="1" stopColor={bottom} />
+              </linearGradient>
+            ))}
+          </defs>
+          {HILLS.map((f, i) => (
+            <path key={i} d={ridge(f)} fill={`url(#hill${i})`} />
+          ))}
+        </svg>
       )}
     </div>
   )

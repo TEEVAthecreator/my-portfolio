@@ -149,14 +149,6 @@ body,
     opacity: 0.3;
   }
 }
-@keyframes snow {
-  50% {
-    transform: translate(24px, 52vh);
-  }
-  to {
-    transform: translate(-8px, 104vh);
-  }
-}
 @keyframes shoot {
   0% {
     transform: translate(620px, 60px);
