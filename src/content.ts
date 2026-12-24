@@ -207,7 +207,7 @@ export const achievements: Achievement[] = [
 ]
 
 export const contact = {
-  email: 'musatafamuhhamed78@gmail.com',
+  email: 'mustafamuhhamed78@gmail.com',
   github: 'https://github.com/TevaTavo',
   linkedin: 'https://www.linkedin.com/in/mustafa-muhhamed-0b29782b7/' as string | undefined,
   location: profile.location,
