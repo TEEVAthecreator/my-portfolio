@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { profile, sectionMeta, sectionOrder } from '../content'
 import { Icon } from './icons'
 import { usePixelHead } from './PixelTeva'
+import { ThemeToggle } from './theme'
 
 export type TaskItem = { id: string; title: string; icon: string; min: boolean }
 
@@ -52,7 +53,7 @@ export function Taskbar({ items, activeId, startOpen, onStart, onItem, onOpen, o
                   <p className="text-[11px] opacity-85">{profile.role}</p>
                 </div>
               </div>
-              <ul className="bg-white p-1.5">
+              <ul className="bg-paper p-1.5">
                 {sectionOrder.map((s) => (
                   <li key={s}>
                     <button onClick={() => onOpen(s)} className="flex w-full items-center gap-3 rounded-sm px-2 py-1.5 text-left hover:bg-select hover:text-white">
@@ -81,7 +82,7 @@ export function Taskbar({ items, activeId, startOpen, onStart, onItem, onOpen, o
         )}
       </AnimatePresence>
 
-      <footer className="no-print relative z-50 flex h-10 shrink-0 select-none items-stretch bg-gradient-to-b from-[#3b7be6] via-[#245edc] to-[#1a46ab] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
+      <footer className="no-print relative z-50 flex h-10 shrink-0 select-none items-stretch bg-gradient-to-b from-[#3b7be6] via-[#245edc] to-[#1a46ab] text-white dark:from-[#2f3d66] dark:via-[#1c2747] dark:to-[#121a33] shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
         <button
           onClick={onStart}
           aria-expanded={startOpen}
@@ -89,9 +90,7 @@ export function Taskbar({ items, activeId, startOpen, onStart, onItem, onOpen, o
             startOpen ? 'brightness-90' : 'hover:brightness-110'
           }`}
         >
-          <span className="grid h-5 w-6 place-items-center rounded-sm bg-white/90 font-pixel text-[13px] not-italic leading-none text-title" aria-hidden>
-            T//
-          </span>
+          <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" className="h-6 w-6" />
           start
         </button>
         <ul className="flex min-w-0 flex-1 items-center gap-1 px-2">
@@ -101,7 +100,7 @@ export function Taskbar({ items, activeId, startOpen, onStart, onItem, onOpen, o
                 onClick={() => onItem(it.id)}
                 aria-pressed={it.id === activeId && !it.min}
                 className={`flex h-7 w-full items-center gap-1.5 truncate rounded-sm px-2 text-[12px] ${
-                  it.id === activeId && !it.min ? 'bg-[#163a9a] shadow-[inset_1px_1px_3px_rgba(0,0,0,0.5)]' : 'bg-[#3a76e8] shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] hover:bg-[#4d86f0]'
+                  it.id === activeId && !it.min ? 'bg-[#163a9a] dark:bg-[#0c1226] shadow-[inset_1px_1px_3px_rgba(0,0,0,0.5)]' : 'bg-[#3a76e8] dark:bg-[#33436f] dark:hover:bg-[#3e5085] shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] hover:bg-[#4d86f0]'
                 } ${it.min ? 'opacity-80' : ''}`}
               >
                 <Icon name={it.icon} size={16} />
@@ -110,8 +109,9 @@ export function Taskbar({ items, activeId, startOpen, onStart, onItem, onOpen, o
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-3 border-l border-white/25 bg-[#0f9ae8]/60 px-3 text-[12px]">
-          <span className="font-mono font-semibold opacity-90">TEVA//</span>
+        <div className="flex items-center gap-3 border-l border-white/25 bg-[#0f9ae8]/60 px-3 dark:bg-[#0c1226]/70 text-[12px]">
+          <ThemeToggle />
+          <span className="hidden font-mono font-semibold opacity-90 sm:inline">TEVA//</span>
           <Clock />
         </div>
       </footer>

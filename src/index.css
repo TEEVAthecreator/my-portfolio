@@ -17,6 +17,8 @@
   font-display: swap;
 }
 
+@custom-variant dark (&:where([data-theme='dark'] *));
+
 @theme {
   --color-sky: #4f9fe6;
   --color-sky-light: #cfe9fb;
@@ -29,10 +31,33 @@
   --color-select: #316ac5;
   --color-start: #3c9a3c;
   --color-ink: #1a1a1a;
+  --color-paper: #fff;
+  --color-inset: #f7f7f2;
+  --color-heading: #0b3fa7;
+  --color-bevel: #fff;
 
   --font-ui: 'Adventor', 'ITC Avant Garde Gothic Std', 'Century Gothic', sans-serif;
   --font-pixel: 'Pixelify Sans Variable', 'Geist Mono Variable', monospace;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+}
+
+/* screen only, so the CV always prints dark on white */
+@media screen {
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --color-chrome: #2b3146;
+    --color-chrome-dark: #59617f;
+    --color-title: #24356b;
+    --color-title-light: #3d549c;
+    --color-ink: #e6e9f2;
+    --color-paper: #1b2030;
+    --color-inset: #232940;
+    --color-heading: #93b7ff;
+    --color-bevel: #4a5270;
+  }
+  [data-theme='dark'] .win-title {
+    background: linear-gradient(to bottom, #4f66ac 0%, #33478a 8%, #24356b 45%, #24356b 85%, #1b2850 100%);
+  }
 }
 
 html,
@@ -83,11 +108,11 @@ body,
 }
 .bevel {
   border: 1px solid;
-  border-color: #fff var(--color-chrome-dark) var(--color-chrome-dark) #fff;
+  border-color: var(--color-bevel) var(--color-chrome-dark) var(--color-chrome-dark) var(--color-bevel);
 }
 .bevel-in {
   border: 1px solid;
-  border-color: var(--color-chrome-dark) #fff #fff var(--color-chrome-dark);
+  border-color: var(--color-chrome-dark) var(--color-bevel) var(--color-bevel) var(--color-chrome-dark);
 }
 .doc {
   background: #fff;
@@ -119,6 +144,33 @@ body,
     transform: translateX(350%);
   }
 }
+@keyframes twinkle {
+  50% {
+    opacity: 0.3;
+  }
+}
+@keyframes snow {
+  50% {
+    transform: translate(24px, 52vh);
+  }
+  to {
+    transform: translate(-8px, 104vh);
+  }
+}
+@keyframes shoot {
+  0% {
+    transform: translate(620px, 60px);
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  8%,
+  100% {
+    transform: translate(330px, 160px);
+    opacity: 0;
+  }
+}
 @keyframes blink {
   50% {
     opacity: 0;
@@ -134,6 +186,7 @@ body,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

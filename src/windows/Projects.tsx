@@ -10,7 +10,7 @@ export function Projects({ onOpen }: { onOpen: (id: string) => void }) {
         <Address path="C:\TEVA\Projects" />
         <span className="text-ink/60">{projects.length} items</span>
       </Toolbar>
-      <div className="flex-1 overflow-y-auto bg-white">
+      <div className="flex-1 overflow-y-auto bg-paper">
         <table className="w-full border-collapse text-left text-[12.5px]">
           <thead className="sticky top-0 bg-chrome text-ink/80">
             <tr>
@@ -56,7 +56,7 @@ export function ProjectDoc({ p }: { p: Project }) {
         {p.facts?.length ? (
           <ul className="mt-4 flex flex-wrap gap-2">
             {p.facts.map((f) => (
-              <li key={f} className="bevel-in bg-[#f7f7f2] px-3 py-1.5 font-pixel text-[18px] text-title">
+              <li key={f} className="bevel-in bg-inset px-3 py-1.5 font-pixel text-[18px] text-heading">
                 {f}
               </li>
             ))}

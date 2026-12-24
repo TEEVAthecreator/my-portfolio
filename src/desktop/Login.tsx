@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { profile } from '../content'
 import { usePixelHead } from './PixelTeva'
+import { ThemeToggle } from './theme'
 import { Wallpaper } from './Wallpaper'
 
 export function Login({ onEnter }: { onEnter: () => void }) {
@@ -17,8 +18,8 @@ export function Login({ onEnter }: { onEnter: () => void }) {
       <div className="absolute inset-0 blur-[2px] brightness-75 saturate-75">
         <Wallpaper />
       </div>
-      <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#0b3fa7] to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0b3fa7] to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#0b3fa7] to-transparent dark:from-[#050816]" />
+      <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0b3fa7] to-transparent dark:from-[#050816]" />
 
       <div className="relative grid h-full grid-cols-1 content-center gap-10 px-8 sm:grid-cols-[minmax(0,30rem)_auto_auto] sm:justify-center sm:gap-10 sm:px-12 lg:gap-14 lg:px-16">
         <motion.div initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0, transition: { delay: 0.2, duration: 0.6 } }} className="text-white drop-shadow-[0_2px_0_rgba(0,0,0,0.35)] sm:text-right">
@@ -48,6 +49,7 @@ export function Login({ onEnter }: { onEnter: () => void }) {
           </span>
         </motion.button>
       </div>
+      <ThemeToggle className="absolute right-4 top-4" />
     </motion.section>
   )
 }

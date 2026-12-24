@@ -8,6 +8,7 @@ import { Achievements, Contact, Experience, Skills, Socials } from '../windows/S
 import { Terminal } from '../windows/Terminal'
 import { Icon } from './icons'
 import { PixelTeva } from './PixelTeva'
+import { CHRISTMAS } from './season'
 import { Taskbar } from './Taskbar'
 import { useIsWide } from './useIsWide'
 import { Wallpaper } from './Wallpaper'
@@ -83,15 +84,15 @@ export function Desktop({ wm, dispatch, onLogOff }: Props) {
           <Wallpaper />
         </div>
         <div className="no-print absolute inset-0">
-          <PixelTeva onClick={() => open('about')} hint={hint ? 'Hi, I’m TEVA. Click an icon to look around.' : undefined} scale={wide ? 2.5 : 1.6} />
+          <PixelTeva onClick={() => open('about')} hint={hint ? `${CHRISTMAS ? 'Merry Christmas!' : 'Hi,'} I’m TEVA. Click an icon to look around.` : undefined} scale={wide ? 2.5 : 1.6} />
         </div>
 
-        <ul className={`no-print absolute left-2 top-2 ${wide ? 'flex w-[88px] flex-col gap-1' : 'grid w-[calc(100%-1rem)] grid-cols-4 gap-1'}`} aria-label="Desktop">
+        <ul className={`no-print absolute left-2 ${CHRISTMAS ? 'top-7' : 'top-2'} ${wide ? 'flex w-[88px] flex-col gap-1' : 'grid w-[calc(100%-1rem)] grid-cols-4 gap-1'}`} aria-label="Desktop">
           {sectionOrder.map((s) => (
             <li key={s}>
               <button
                 onClick={() => open(s)}
-                className="group flex w-full flex-col items-center gap-1 rounded-sm px-1 py-1.5 text-center text-[11px] leading-tight text-white [text-shadow:1px_1px_1px_rgba(0,0,0,0.8)] hover:bg-select/40 focus-visible:bg-select/50"
+                className="group flex w-full flex-col items-center gap-1 rounded-sm px-1 py-1.5 text-center text-[11px] leading-tight text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.95),0_0_4px_rgba(0,0,0,0.7)] hover:bg-select/40 focus-visible:bg-select/50"
               >
                 <Icon name={sectionMeta[s].icon} size={wide ? 40 : 34} className="drop-shadow-[1px_2px_1px_rgba(0,0,0,0.45)] transition-transform group-hover:-translate-y-0.5" />
                 <span>{sectionMeta[s].label}</span>

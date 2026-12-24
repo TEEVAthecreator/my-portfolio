@@ -19,6 +19,7 @@ export function Boot({ onDone }: { onDone: () => void }) {
   return (
     <motion.div className="fixed inset-0 z-50 grid place-items-center bg-black text-white" exit={{ opacity: 0, transition: { duration: 0.4 } }} role="status">
       <div className="flex flex-col items-center gap-8">
+        <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" className="h-20 w-20" />
         <p className="font-pixel text-5xl sm:text-6xl">
           TEVA <span className="text-sky">OS</span>
         </p>

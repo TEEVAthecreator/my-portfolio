@@ -17,7 +17,7 @@ export function About() {
           <p className="mt-0.5 text-ink/70">
             goes by <span className="font-mono font-semibold text-ink">{profile.alias}//</span>
           </p>
-          <dl className="bevel-in mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 bg-[#f7f7f2] px-3 py-2">
+          <dl className="bevel-in mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 bg-inset px-3 py-2">
             {facts.map(([k, v]) => (
               <div key={k} className="contents">
                 <dt className="text-ink/60">{k}</dt>
@@ -34,7 +34,7 @@ export function About() {
       <ul className="max-w-[62ch] space-y-1.5">
         {profile.philosophy.map((p) => (
           <li key={p.word} className="grid grid-cols-[5.5rem_1fr] gap-2">
-            <span className="font-pixel text-[16px] text-title">{p.word}</span>
+            <span className="font-pixel text-[16px] text-heading">{p.word}</span>
             <span>{p.line}</span>
           </li>
         ))}

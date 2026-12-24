@@ -44,10 +44,10 @@ export function Skills() {
         <span className="font-semibold">Installed programs</span>
         <span className="text-ink/60">{skillShelves.reduce((n, s) => n + s.items.length, 0)} items</span>
       </Toolbar>
-      <div className="grid flex-1 gap-x-6 overflow-y-auto bg-white px-4 py-3 sm:grid-cols-2">
+      <div className="grid flex-1 gap-x-6 overflow-y-auto bg-paper px-4 py-3 sm:grid-cols-2">
         {skillShelves.map((s) => (
           <section key={s.shelf} className="mb-3 break-inside-avoid">
-            <h2 className="mb-1 border-b border-chrome-dark/60 pb-0.5 text-[13px] font-bold text-title">{s.shelf}</h2>
+            <h2 className="mb-1 border-b border-chrome-dark/60 pb-0.5 text-[13px] font-bold text-heading">{s.shelf}</h2>
             {s.items.length ? (
               <ul>
                 {s.items.map((i) => (
@@ -82,7 +82,7 @@ export function Achievements() {
                 <p className="font-mono text-[11px] text-ink/60">{[a.issuer, a.year].filter(Boolean).join(', ')}</p>
                 <h2 className="text-[14px] font-bold">
                   {a.link ? (
-                    <a href={a.link} target="_blank" rel="noreferrer" className="text-title underline">
+                    <a href={a.link} target="_blank" rel="noreferrer" className="text-heading underline">
                       {a.title}
                     </a>
                   ) : (
@@ -128,10 +128,10 @@ export function Contact() {
         {contact.github && <Btn href={contact.github}>GitHub</Btn>}
         {contact.linkedin && <Btn href={contact.linkedin}>LinkedIn</Btn>}
       </Toolbar>
-      <form className="flex min-h-0 flex-1 flex-col bg-white" onSubmit={(e) => e.preventDefault()}>
+      <form className="flex min-h-0 flex-1 flex-col bg-paper" onSubmit={(e) => e.preventDefault()}>
         <div className="grid grid-cols-[4.5rem_1fr] items-center gap-y-1 border-b border-chrome-dark/50 px-3 py-2 text-[12.5px]">
           <label className="text-ink/60">To</label>
-          <a href={mailto} className="text-title underline">
+          <a href={mailto} className="text-heading underline">
             {profile.alias} &lt;{contact.email}&gt;
           </a>
           <label className="text-ink/60">Where</label>
@@ -139,7 +139,7 @@ export function Contact() {
           <label htmlFor="subject" className="text-ink/60">
             Subject
           </label>
-          <input id="subject" value={subject} onChange={(e) => setSubject(e.target.value)} className="bevel-in bg-white px-2 py-0.5" />
+          <input id="subject" value={subject} onChange={(e) => setSubject(e.target.value)} className="bevel-in bg-paper px-2 py-0.5" />
         </div>
         <textarea
           aria-label="Message"
@@ -170,7 +170,7 @@ export function Socials() {
                 <a href={s.href} target="_blank" rel="noreferrer" className="group flex items-start gap-3">
                   <Icon name="globe" size={22} className="mt-0.5 shrink-0" />
                   <span>
-                    <span className="block text-[14px] font-bold text-title group-hover:underline">{s.label}</span>
+                    <span className="block text-[14px] font-bold text-heading group-hover:underline">{s.label}</span>
                     <span className="block font-mono text-[11px] text-ink/55">{s.href.replace(/^https?:\/\/(www\.)?/, '')}</span>
                     <span className="block">{s.note}</span>
                   </span>

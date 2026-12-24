@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { profile } from '../content'
+import { CHRISTMAS } from './season'
 import { groundAt } from './Wallpaper'
 
 // The pixel-art TEVA. His head is his real headshot cut down to a handful of pixels, so it stays
@@ -7,6 +8,32 @@ import { groundAt } from './Wallpaper'
 export const HEAD_W = 20
 const BODY_H = 42
 const W = 26
+
+function withSantaHat(head: HTMLCanvasElement) {
+  const w = head.width
+  const rise = Math.round(w * 0.5) // rows above the hair
+  const tall = rise + Math.round(w * 0.2) // the brim sits over the hair
+  const brim = Math.round(w * 0.16)
+  const c = document.createElement('canvas')
+  c.width = w
+  c.height = head.height + rise
+  const ctx = c.getContext('2d')!
+  ctx.drawImage(head, 0, rise)
+  for (let y = 1; y < tall - brim; y++) {
+    const f = y / (tall - brim)
+    const l = Math.round(w * (0.66 - 0.56 * f))
+    const r = Math.round(w * (0.8 + 0.1 * f))
+    ctx.fillStyle = '#d3222a'
+    ctx.fillRect(l, y, r - l, 1)
+    ctx.fillStyle = '#9c1219'
+    ctx.fillRect(r - Math.ceil(w * 0.08), y, Math.ceil(w * 0.08), 1)
+  }
+  ctx.fillStyle = '#fff'
+  ctx.fillRect(Math.round(w * 0.04), tall - brim, Math.round(w * 0.92), brim)
+  const pom = Math.round(w * 0.24)
+  ctx.fillRect(w - pom, 0, pom, pom)
+  return c
+}
 
 /** The headshot as a small posterised pixel canvas with the white background removed. */
 export function usePixelHead(width = HEAD_W) {
@@ -58,7 +85,7 @@ export function usePixelHead(width = HEAD_W) {
         if (near) d.data.set([27, 21, 18, 255], p * 4)
       }
       ctx.putImageData(d, 0, 0)
-      setHead(c)
+      setHead(CHRISTMAS ? withSantaHat(c) : c)
     }
     img.src = profile.portrait
   }, [width])
@@ -242,7 +269,7 @@ export function PixelTeva({ onClick, hint, scale }: Props) {
       {(hover || hint) && (
         <span
           role="status"
-          className="absolute bottom-full left-1/2 mb-2 w-max max-w-[220px] -translate-x-1/2 rounded border border-ink/70 bg-white px-2.5 py-1.5 text-left font-pixel text-[14px] leading-tight text-ink shadow-[2px_2px_0_rgba(0,0,0,0.35)]"
+          className="absolute bottom-full left-1/2 mb-2 w-max max-w-[220px] -translate-x-1/2 rounded border border-ink/70 bg-paper px-2.5 py-1.5 text-left font-pixel text-[14px] leading-tight text-ink shadow-[2px_2px_0_rgba(0,0,0,0.35)]"
         >
           {hover ? 'Hey, I’m TEVA. Click me!' : hint}
           <span className="absolute left-1/2 top-full -ml-1.5 border-[6px] border-transparent border-t-ink/70" aria-hidden />
